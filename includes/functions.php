@@ -75,7 +75,7 @@ function handleUpload($fileField) {
  * Returns ['result' => 'Positive'|'Negative', 'confidence' => float, 'notes' => string]
  */
 function analyseMRI($absoluteImagePath) {
-  $apiUrl = 'https://overrun-earpiece-fox.ngrok-free.dev/predict'; 
+  $apiUrl = 'https://salmaaa124-ms-api-model.hf.space/predict'; 
 
     $curl = curl_init();
     curl_setopt_array($curl, [
@@ -83,7 +83,7 @@ function analyseMRI($absoluteImagePath) {
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => [
-            'image' => new CURLFile($absoluteImagePath)
+            'file' => new CURLFile($absoluteImagePath)
         ],
         CURLOPT_TIMEOUT => 60,
     ]);
